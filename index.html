@@ -547,16 +547,16 @@
     <li>Integração direta com o player de jogo em <code>jogar.html</code>.</li>
   </ul>
 </div>
-      jogar.html
+      jogar.html     
       <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FNF Empire - Jogar IAEngine</title>
+    <title>FNF Empire - IAEngine Play</title>
     <style>
         body {
-            background-color: #121218;
+            background-color: #0b0b10;
             color: #e4e4eb;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
@@ -570,30 +570,31 @@
         }
         header {
             position: absolute;
-            top: 20px;
+            top: 10px;
             text-align: center;
+            z-index: 10;
         }
         header h1 {
             color: #00f2fe;
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             margin: 0;
         }
         header a {
             color: #a4a4b2;
             text-decoration: none;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
         }
         header a:hover {
             color: #00f2fe;
         }
         #game-container {
             position: relative;
-            width: 800px;
-            height: 450px;
-            background: linear-gradient(135deg, #161e2f, #212121);
-            border: 2px solid #00f2fe;
+            width: 850px;
+            height: 480px;
+            background: linear-gradient(180deg, #1f1a3a 0%, #0d0c1d 100%);
+            border: 3px solid #7928ca;
             border-radius: 12px;
-            box-shadow: 0 0 25px rgba(0, 242, 254, 0.3);
+            box-shadow: 0 0 30px rgba(121, 40, 202, 0.4);
             overflow: hidden;
             display: flex;
             align-items: center;
@@ -604,18 +605,21 @@
             flex-direction: column;
             align-items: center;
             gap: 15px;
+            z-index: 5;
         }
         .song-select {
-            padding: 10px 20px;
+            padding: 12px 25px;
             font-size: 1.1rem;
             background: #1a1a24;
             color: #fff;
-            border: 2px solid #7928ca;
+            border: 2px solid #00f2fe;
             border-radius: 8px;
             cursor: pointer;
+            font-weight: bold;
         }
         .song-select:hover {
-            background: #7928ca;
+            background: #00f2fe;
+            color: #000;
         }
         #game-screen {
             position: absolute;
@@ -624,7 +628,7 @@
             display: none;
             flex-direction: column;
             justify-content: space-between;
-            padding: 20px;
+            padding: 15px;
             box-sizing: border-box;
         }
         .hidden {
@@ -637,31 +641,69 @@
             font-size: 1.1rem;
             font-weight: bold;
             color: #00f2fe;
+            background: rgba(0,0,0,0.5);
+            padding: 5px 12px;
+            border-radius: 6px;
         }
-        #receptor-area {
+        /* Cenário e Personagens */
+        #stage {
             position: absolute;
-            bottom: 50px;
+            width: 100%;
+            height: 65%;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            padding-bottom: 20px;
+            border-bottom: 4px solid #2a2550;
+        }
+        .character-box {
+            width: 130px;
+            height: 160px;
+            background: #151324;
+            border: 2px dashed #7928ca;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        #dad { border-color: #ff0055; color: #ff77aa; }
+        #gf { border-color: #ffaa00; color: #ffcc55; height: 120px; }
+        #bf { border-color: #00f2fe; color: #77ffff; }
+
+        /* Pista de Notas */
+        #track-area {
+            position: absolute;
+            bottom: 20px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
-            gap: 20px;
+            gap: 15px;
         }
-        .arrow {
-            width: 60px;
-            height: 60px;
+        .receptor {
+            width: 55px;
+            height: 55px;
             border: 3px solid rgba(255, 255, 255, 0.4);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: bold;
-            background: rgba(0, 0, 0, 0.3);
+            background: rgba(0, 0, 0, 0.4);
         }
-        .active {
+        .receptor.active {
             background: #00f2fe !important;
             border-color: #fff !important;
             color: #000;
+            transform: scale(1.08);
+            box-shadow: 0 0 15px #00f2fe;
         }
     </style>
 </head>
@@ -669,29 +711,43 @@
 
     <header>
         <h1>IAEngine - FNF Empire</h1>
-        <a href="index.html">&larr; Voltar para a Wiki</a>
+        <a href="index.html">&larr; Voltar para a Wiki Principal</a>
     </header>
 
     <div id="game-container">
-        <!-- MENU DE SELEÇÃO -->
+        <!-- TELA DE MENU -->
         <div id="menu-screen">
-            <h2>Selecione a Música</h2>
+            <h2>IAEngine - Escolha a Música</h2>
             <select id="song-select" class="song-select">
-                <option value="bopeebo">Bopeebo (Fácil)</option>
-                <option value="blammed">Blammed (Pico)</option>
+                <option value="bopeebo">Bopeebo (Semana 1)</option>
+                <option value="zardy">Foolhardy (Zardy Mod)</option>
             </select>
-            <button class="song-select" onclick="startGame()">▶ Jogar Agora</button>
+            <button class="song-select" onclick="startGame()">▶ Iniciar Gameplay</button>
         </div>
 
-        <!-- TELA DO JOGO -->
+        <!-- TELA DO JOGO (CENÁRIO + PERSONAGENS + NOTAS) -->
         <div id="game-screen" class="hidden">
-            <div id="score-board">Pontos: <span id="score">0</span> | Acertos: <span id="combo">0</span></div>
+            <div id="score-board">Pontos: <span id="score">0</span> | Combo: <span id="combo">0</span></div>
             
-            <div id="receptor-area">
-                <div class="arrow" id="arrow-left">←</div>
-                <div class="arrow" id="arrow-down">↓</div>
-                <div class="arrow" id="arrow-up">↑</div>
-                <div class="arrow" id="arrow-right">→</div>
+            <!-- Cenário com os Personagens identificados -->
+            <div id="stage">
+                <div class="character-box" id="dad">
+                    🎤<br>Dad<br><span style="font-size:0.7rem; color:#aaa;">Oponente</span>
+                </div>
+                <div class="character-box" id="gf">
+                    📦<br>Girlfriend<br><span style="font-size:0.7rem; color:#aaa;">Nas Caixas de Som</span>
+                </div>
+                <div class="character-box" id="bf">
+                    🧢<br>Boyfriend<br><span style="font-size:0.7rem; color:#aaa;">Você</span>
+                </div>
+            </div>
+
+            <!-- Setas de controle -->
+            <div id="track-area">
+                <div class="receptor" id="arrow-left">←</div>
+                <div class="receptor" id="arrow-down">↓</div>
+                <div class="receptor" id="arrow-up">↑</div>
+                <div class="receptor" id="arrow-right">→</div>
             </div>
         </div>
     </div>
@@ -705,7 +761,7 @@
             document.getElementById('game-screen').classList.remove('hidden');
         }
 
-        // Controles de Teclado básicos para teste (Setas)
+        // Sistema de resposta do teclado interativo
         window.addEventListener('keydown', (e) => {
             const map = {
                 'ArrowLeft': 'arrow-left',
@@ -716,17 +772,20 @@
 
             if (map[e.key]) {
                 const el = document.getElementById(map[e.key]);
-                el.classList.add('active');
-                score += 100;
-                combo++;
-                document.getElementById('score').innerText = score;
-                document.getElementById('combo').innerText = combo;
+                if (el) {
+                    el.classList.add('active');
+                    score += 300;
+                    combo++;
+                    document.getElementById('score').innerText = score;
+                    document.getElementById('combo').innerText = combo;
 
-                setTimeout(() => {
-                    el.classList.remove('active');
-                }, 150);
+                    setTimeout(() => {
+                        el.classList.remove('active');
+                    }, 120);
+                }
             }
         });
     </script>
 </body>
 </html>
+      
