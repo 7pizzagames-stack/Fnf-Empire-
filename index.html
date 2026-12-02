@@ -570,4 +570,186 @@
     <li>Integração direta com o player de jogo em <code>jogar.html</code>.</li>
   </ul>
 </div>
-      
+      jogar.html
+      <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FNF Empire - Jogar IAEngine</title>
+    <style>
+        body {
+            background-color: #121218;
+            color: #e4e4eb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        header {
+            position: absolute;
+            top: 20px;
+            text-align: center;
+        }
+        header h1 {
+            color: #00f2fe;
+            font-size: 1.8rem;
+            margin: 0;
+        }
+        header a {
+            color: #a4a4b2;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        header a:hover {
+            color: #00f2fe;
+        }
+        #game-container {
+            position: relative;
+            width: 800px;
+            height: 450px;
+            background: linear-gradient(135deg, #161e2f, #212121);
+            border: 2px solid #00f2fe;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.3);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #menu-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        .song-select {
+            padding: 10px 20px;
+            font-size: 1.1rem;
+            background: #1a1a24;
+            color: #fff;
+            border: 2px solid #7928ca;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .song-select:hover {
+            background: #7928ca;
+        }
+        #game-screen {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .hidden {
+            display: none !important;
+        }
+        #score-board {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #00f2fe;
+        }
+        #receptor-area {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+        }
+        .arrow {
+            width: 60px;
+            height: 60px;
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        .active {
+            background: #00f2fe !important;
+            border-color: #fff !important;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>IAEngine - FNF Empire</h1>
+        <a href="index.html">&larr; Voltar para a Wiki</a>
+    </header>
+
+    <div id="game-container">
+        <!-- MENU DE SELEÇÃO -->
+        <div id="menu-screen">
+            <h2>Selecione a Música</h2>
+            <select id="song-select" class="song-select">
+                <option value="bopeebo">Bopeebo (Fácil)</option>
+                <option value="blammed">Blammed (Pico)</option>
+            </select>
+            <button class="song-select" onclick="startGame()">▶ Jogar Agora</button>
+        </div>
+
+        <!-- TELA DO JOGO -->
+        <div id="game-screen" class="hidden">
+            <div id="score-board">Pontos: <span id="score">0</span> | Acertos: <span id="combo">0</span></div>
+            
+            <div id="receptor-area">
+                <div class="arrow" id="arrow-left">←</div>
+                <div class="arrow" id="arrow-down">↓</div>
+                <div class="arrow" id="arrow-up">↑</div>
+                <div class="arrow" id="arrow-right">→</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let score = 0;
+        let combo = 0;
+
+        function startGame() {
+            document.getElementById('menu-screen').classList.add('hidden');
+            document.getElementById('game-screen').classList.remove('hidden');
+        }
+
+        // Controles de Teclado básicos para teste (Setas)
+        window.addEventListener('keydown', (e) => {
+            const map = {
+                'ArrowLeft': 'arrow-left',
+                'ArrowDown': 'arrow-down',
+                'ArrowUp': 'arrow-up',
+                'ArrowRight': 'arrow-right'
+            };
+
+            if (map[e.key]) {
+                const el = document.getElementById(map[e.key]);
+                el.classList.add('active');
+                score += 100;
+                combo++;
+                document.getElementById('score').innerText = score;
+                document.getElementById('combo').innerText = combo;
+
+                setTimeout(() => {
+                    el.classList.remove('active');
+                }, 150);
+            }
+        });
+    </script>
+</body>
+</html>
