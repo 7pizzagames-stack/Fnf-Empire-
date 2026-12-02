@@ -1,1 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FNF Empire Wiki</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #121218;
+            color: #e4e4eb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(90deg, #ff007f, #7928ca);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 4px solid #00f2fe;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: #ffffff;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+        }
+        header p {
+            margin: 8px 0 0;
+            font-size: 1.1rem;
+            color: #f0f0f5;
+        }
+        nav {
+            background-color: #1a1a24;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #2e2e3e;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        nav a {
+            color: #00f2fe;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+        nav a:hover {
+            background-color: #ff007f;
+            color: #ffffff;
+        }
+        .btn-jogar-nav {
+            background: linear-gradient(90deg, #00f2fe, #7928ca);
+            color: #ffffff !important;
+            box-shadow: 0 0 12px rgba(0, 242, 254, 0.4);
+        }
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        section {
+            background-color: #1a1a24;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #2e2e3e;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #00f2fe;
+            border-bottom: 2px solid #ff007f;
+            padding-bottom: 8px;
+            margin-top: 0;
+        }
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+            margin-top: 20px;
+        }
+        .card {
+            background-color: #14141d;
+            border: 1px solid #2e2e3e;
+            border-left: 4px solid #7928ca;
+            border-radius: 8px;
+            padding: 18px;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-3px);
+            border-left-color: #00f2fe;
+        }
+        .card h3 {
+            margin: 0 0 8px 0;
+            color: #ff007f;
+            font-size: 1.1rem;
+        }
+        .card p {
+            margin: 0;
+            color: #c8c8d4;
+            font-size: 0.95rem;
+        }
+        .btn-action {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: linear-gradient(90deg, #ff007f, #7928ca);
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+        .btn-action:hover {
+            opacity: 0.9;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #1a1a24;
+            color: #888899;
+            border-top: 1px solid #2e2e3e;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="topo">
+        <h1>FNF Empire Wiki</h1>
+        <p>A enciclopédia definitiva de Mods, Músicas, Curiosidades e Gameplay</p>
+    </header>
+
+    <nav>
+        <a href="#topo">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#mods">Mods</a>
+        <a href="#curiosidades">Curiosidades</a>
+        <a href="jogar.html" class="btn-jogar-nav">🎮 Jogar IAEngine</a>
+    </nav>
+
+    <div class="container">
+        
+        <!-- SEÇÃO SOBRE & IAENGINE -->
+        <section id="sobre">
+            <h2>Bem-vindo à FNF Empire Wiki</h2>
+            <p>Bem-vindo ao <strong>FNF Empire</strong>! Aqui você explora toda a história por trás de Friday Night Funkin', descobre segredos dos mods mais lendários da comunidade e ainda pode testar suas habilidades direto no navegador.</p>
+            
+            <div class="card" style="margin-top: 20px; border-left-color: #00f2fe;">
+                <h3>⚡ Jogue Agora com a IAEngine</h3>
+                <p>Nossa engine exclusiva desenvolvida para o FNF Empire! Enfrente o Dad no palco clássico com suporte para teclado (PC) e botões na tela (Celular).</p>
+                <a href="jogar.html" class="btn-action">▶ Abrir o Jogo Agora</a>
+            </div>
+        </section>
+
+        <!-- SEÇÃO MODS -->
+        <section id="mods">
+            <h2>Mods em Destaque</h2>
+            <div class="grid-cards">
+                <div class="card">
+                    <h3>🔥 FNF Empire Mod</h3>
+                    <p>O mod principal da casa, trazendo novos desafios rítmicos, músicas insanas e integração com a IAEngine.</p>
+                    <a href="jogar.html" class="btn-action">Jogar Demo</a>
+                </div>
+                <div class="card">
+                    <h3>🎃 VS Zardy (Foolhardy)</h3>
+                    <p>Direto do labirinto de terror Zardy's Maze, um dos mods mais difíceis e icônicos da história do FNF.</p>
+                </div>
+                <div class="card">
+                    <h3>💣 VS Whitty</h3>
+                    <p>O pioneiro dos mods modernos que revolucionou a comunidade com a música Ballistic e animações frenéticas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO CURIOSIDADES (20 CURIOSIDADES COMPLETAS) -->
+        <section id="curiosidades">
+            <h2>20 Curiosidades sobre o FNF e Mods Famosos</h2>
+            <div class="grid-cards">
+                
+                <div class="card">
+                    <h3>1. Criado em 72 Horas</h3>
+                    <p>Friday Night Funkin' nasceu em outubro de 2020 como um protótipo feito em apenas 3 dias para a competição Ludum Dare 47.</p>
+                </div>
+
+                <div class="card">
+                    <h3>2. Inspiração em PaRappa the Rapper</h3>
+                    <p>O criador ninjamuffin99 se inspirou diretamente em clássicos de ritmo dos anos 90 como PaRappa the Rapper e Dance Dance Revolution.</p>
+                </div>
+
+                <div class="card">
+                    <h3>3. O Protótipo Secreto</h3>
+                    <p>Antes do visual definitivo, o jogo se chamava provisoriamente de "Rhythm Game" e os personagens eram apenas rascunhos simples.</p>
+                </div>
+
+                <div class="card">
+                    <h3>4. O Nome Verdadeiro do Boyfriend</h3>
+                    <p>Nos arquivos oficiais do jogo, ele é chamado apenas de "BF" ou "Boyfriend.xml", sem um nome civil humano oficial.</p>
+                </div>
+
+                <div class="card">
+                    <h3>5. A Arma do Pico</h3>
+                    <p>Pico carrega uma submetralhadora MAC-10 porque ele é o protagonista de seu próprio jogo clássico de Flash de 1999 chamado "Pico's School".</p>
+                </div>
+
+                <div class="card">
+                    <h3>6. O Microfone da Girlfriend</h3>
+                    <p>Apesar de passar o jogo sentada nas caixas de som, a Girlfriend segura um microfone, mas só canta de verdade na fase Tutorial.</p>
+                </div>
+
+                <div class="card">
+                    <h3>7. A Origem do Nome "Bopeebo"</h3>
+                    <p>A primeira música do jogo tem esse nome para imitar o som de batidas rítmicas animadas de desenho animado.</p>
+                </div>
+
+                <div class="card">
+                    <h3>8. Skid e Pump</h3>
+                    <p>A dupla de Halloween veio da série de animações "Spooky Month", criada por Sr Pelo, que colaborou diretamente com os criadores do FNF.</p>
+                </div>
+
+                <div class="card">
+                    <h3>9. Monster (Lemon Demon)</h3>
+                    <p>Monster foi o primeiro personagem oficial a trazer letras de terror explícito ao jogo, cantando sobre querer devorar o Boyfriend.</p>
+                </div>
+
+                <div class="card">
+                    <h3>10. O Gênio da Trilha Sonora</h3>
+                    <p>Todas as músicas icônicas do jogo original foram compostas pelo produtor musical Kawai Sprite.</p>
+                </div>
+
+                <div class="card">
+                    <h3>11. Explosão no Newgrounds</h3>
+                    <p>Quando o jogo foi lançado no portal Newgrounds, recebeu tantos acessos simultâneos que chegou a derrubar os servidores do site.</p>
+                </div>
+
+                <div class="card">
+                    <h3>12. Whitty: O Rei dos Mods</h3>
+                    <p>O mod do Whitty (2021) mudou a história do FNF ao introduzir mecânicas de velocidade extrema e cenas animadas antes das músicas.</p>
+                </div>
+
+                <div class="card">
+                    <h3>13. Zardy e o Labirinto</h3>
+                    <p>Zardy veio do jogo de terror indie "Zardy's Maze". Sua música "Foolhardy" exige reflexos absurdos e dura quase 4 minutos sem parar.</p>
+                </div>
+
+                <div class="card">
+                    <h3>14. Tricky the Clown</h3>
+                    <p>Inspirado na série "Madness Combat", o mod do Tricky trouxe múltiplas fases monstruosas e notas especiais que tiram vida se forem apertadas.</p>
+                </div>
+
+                <div class="card">
+                    <h3>15. Kade Engine</h3>
+                    <p>No auge dos mods, a Kade Engine padronizou o sistema de precisão de notas (Sick, Good, Bad) que quase todos os mods passaram a usar.</p>
+                </div>
+
+                <div class="card">
+                    <h3>16. Mid-Fight Masses</h3>
+                    <p>O mod da igreja com Sarvente e Ruv marcou época pelas músicas eletrônicas épicas, apesar de sua engine original ser famosa por dificultar os combos.</p>
+                </div>
+
+                <div class="card">
+                    <h3>17. Recorde no Kickstarter</h3>
+                    <p>A campanha para financiar a versão completa ("The Full Ass Game") arrecadou mais de 2,2 milhões de dólares da comunidade.</p>
+                </div>
+
+                <div class="card">
+                    <h3>18. Tankman e a Mascote</h3>
+                    <p>O Capitão da Semana 7 (Tankman) é o mascote oficial do portal Newgrounds, dublado pelo próprio criador da série, JohnnyUtah.</p>
+                </div>
+
+                <div class="card">
+                    <h3>19. Código Aberto (Open Source)</h3>
+                    <p>O FNF foi programado em HaxeFlixel com código aberto, permitindo que fãs criassem milhares de mods e engines como a IAEngine.</p>
+                </div>
+
+                <div class="card">
+                    <h3>20. O Silêncio do Boyfriend</h3>
+                    <p>O Boyfriend só fala "Beep" e "Bop" porque ele evita conversar com estranhos, preferindo resolver qualquer conflito na batalha de rap.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>FNF Empire Wiki &copy; 2026 - Desenvolvido por 7pizzagames-stack</p>
+    </footer>
+
+</body>
+</html>
 
