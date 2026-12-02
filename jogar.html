@@ -4,11 +4,13 @@ jogar.html
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>FNF Empire - IAEngine OST</title>
+    <title>FNF Empire - IAEngine 3D</title>
+    <!-- Carregando Three.js para gráficos 3D leves no navegador -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
         body {
-            background-color: #0b0b10;
+            background-color: #07070c;
             color: #e4e4eb;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0; padding: 0;
@@ -16,79 +18,91 @@ jogar.html
             min-height: 100vh; overflow: hidden;
         }
         header {
-            width: 100%; max-width: 850px;
+            width: 100%; max-width: 900px;
             display: flex; justify-content: space-between; align-items: center;
-            padding: 10px 15px;
+            padding: 10px 15px; z-index: 30;
         }
-        header h1 { color: #00f2fe; font-size: 1.3rem; margin: 0; }
-        header a { color: #fff; background: #ff007f; padding: 6px 14px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: bold; }
+        header h1 { color: #00f2fe; font-size: 1.3rem; margin: 0; text-shadow: 0 0 10px rgba(0, 242, 254, 0.5); }
+        header a {
+            color: #fff; background: #ff007f; padding: 6px 14px;
+            border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: bold;
+        }
         #game-container {
-            position: relative; width: 95vw; max-width: 850px; height: 520px;
-            background: radial-gradient(circle at center, #1f1235 0%, #0d0c1d 100%);
+            position: relative; width: 95vw; max-width: 900px; height: 540px;
+            background: #0d0c1d;
             border: 3px solid #00f2fe; border-radius: 12px;
-            box-shadow: 0 0 30px rgba(0, 242, 254, 0.4);
+            box-shadow: 0 0 35px rgba(0, 242, 254, 0.4);
             overflow: hidden;
         }
+        #canvas-3d {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
         #menu-screen {
-            position: absolute; inset: 0; background: rgba(13, 12, 29, 0.95);
+            position: absolute; inset: 0; background: rgba(10, 9, 24, 0.92);
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            gap: 18px; z-index: 20; padding: 20px; text-align: center;
+            gap: 18px; z-index: 25; padding: 20px; text-align: center;
         }
         .btn-start {
-            padding: 14px 28px; font-size: 1.2rem;
+            padding: 14px 30px; font-size: 1.2rem;
             background: linear-gradient(90deg, #00f2fe, #7928ca);
             color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;
-            box-shadow: 0 0 15px rgba(0,242,254,0.5);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+            transition: transform 0.15s;
         }
-        .btn-start:hover { transform: scale(1.05); }
+        .btn-start:hover { transform: scale(1.06); }
         #hud {
-            position: absolute; top: 10px; left: 15px; right: 15px;
-            display: flex; justify-content: space-between; z-index: 10;
-            font-weight: bold; font-size: 1rem; background: rgba(0, 0, 0, 0.6);
-            padding: 8px 15px; border-radius: 8px; border: 1px solid #2e2e3e;
+            position: absolute; top: 12px; left: 15px; right: 15px;
+            display: flex; justify-content: space-between; z-index: 15;
+            font-weight: bold; font-size: 1rem; background: rgba(0, 0, 0, 0.65);
+            padding: 8px 16px; border-radius: 8px; border: 1px solid #00f2fe;
         }
         #rating-text {
-            position: absolute; top: 55px; left: 50%; transform: translateX(-50%);
-            font-size: 1.5rem; font-weight: 900; color: #00f2fe;
-            text-shadow: 0 0 10px #00f2fe; z-index: 15; pointer-events: none;
+            position: absolute; top: 60px; left: 50%; transform: translateX(-50%);
+            font-size: 1.6rem; font-weight: 900; color: #00f2fe;
+            text-shadow: 0 0 12px #00f2fe; z-index: 18; pointer-events: none;
         }
-        #stage {
-            position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: flex-end;
-            padding: 0 25px 110px 25px; background-image: linear-gradient(to top, #171429 22%, transparent 22%);
+        /* Etiquetas dos personagens 3D */
+        .char-labels {
+            position: absolute; bottom: 105px; left: 0; right: 0;
+            display: flex; justify-content: space-between; padding: 0 40px;
+            z-index: 10; pointer-events: none;
         }
-        .char-card {
-            width: 110px; height: 145px; background: rgba(20, 18, 38, 0.9);
-            border: 3px solid #7928ca; border-radius: 12px;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            text-align: center; transition: transform 0.08s; box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+        .label-tag {
+            background: rgba(15, 15, 28, 0.8);
+            border: 1px solid #7928ca;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-align: center;
         }
-        .char-emoji { font-size: 2.5rem; margin-bottom: 5px; }
-        .char-name { font-weight: bold; font-size: 0.95rem; }
-        .char-role { font-size: 0.7rem; color: #aaa; }
-        #dad { border-color: #ff0055; color: #ff77aa; }
-        #gf { border-color: #ffaa00; color: #ffcc55; height: 115px; width: 100px; }
-        #bf { border-color: #00f2fe; color: #77ffff; }
-        .bounce { transform: scale(1.12) translateY(-8px); }
 
+        /* PISTA DAS SETAS */
         #lanes-container {
             position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
             width: 280px; background: rgba(0, 0, 0, 0.35);
-            border-left: 2px solid rgba(255,255,255,0.1); border-right: 2px solid rgba(255,255,255,0.1);
+            border-left: 2px solid rgba(0, 242, 254, 0.25);
+            border-right: 2px solid rgba(0, 242, 254, 0.25);
             display: flex; justify-content: space-around;
+            z-index: 12;
         }
         .lane { position: relative; width: 60px; height: 100%; }
         .receptor {
             position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
-            width: 56px; height: 56px; border: 3px solid rgba(255, 255, 255, 0.5);
+            width: 56px; height: 56px; border: 3px solid rgba(255, 255, 255, 0.6);
             border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-size: 1.5rem; font-weight: bold; background: rgba(15, 15, 25, 0.85); color: #fff; cursor: pointer; z-index: 8;
+            font-size: 1.5rem; font-weight: bold; background: rgba(15, 15, 25, 0.85); color: #fff; cursor: pointer;
         }
-        .receptor.active { background: #00f2fe; color: #000; border-color: #fff; transform: translateX(-50%) scale(1.1); box-shadow: 0 0 15px #00f2fe; }
+        .receptor.active { background: #00f2fe; color: #000; border-color: #fff; transform: translateX(-50%) scale(1.12); box-shadow: 0 0 18px #00f2fe; }
         .note {
             position: absolute; left: 50%; transform: translateX(-50%);
             width: 50px; height: 50px; border-radius: 50%;
             display: flex; align-items: center; justify-content: center;
-            font-size: 1.4rem; font-weight: bold; color: #fff; z-index: 6; box-shadow: 0 0 10px rgba(0,0,0,0.8);
+            font-size: 1.4rem; font-weight: bold; color: #fff; box-shadow: 0 0 12px rgba(0,0,0,0.9);
         }
         .note-0 { background: #c24b99; border: 2px solid #ff99dd; }
         .note-1 { background: #00ffff; border: 2px solid #ccffff; color: #000; }
@@ -100,17 +114,24 @@ jogar.html
 <body>
 
     <header>
-        <h1>⚡ IAEngine OST - FNF Empire</h1>
+        <h1>🧊 IAEngine 3D - FNF Empire</h1>
         <a href="index.html">⬅ Voltar para Wiki</a>
     </header>
 
     <div id="game-container">
+        <!-- CANVAS 3D -->
+        <div id="canvas-3d"></div>
+
+        <!-- MENU INICIAL -->
         <div id="menu-screen">
-            <h2 style="color: #00f2fe; margin: 0;">IAEngine Theme (Special Edition)</h2>
-            <p style="margin: 0; color: #bbb; font-size: 0.9rem;">Trilha sonora cyberpunk sintetizada em homenagem à IAEngine!</p>
-            <button class="btn-start" onclick="startGame()">▶ CURTIR A MÚSICA E JOGAR</button>
+            <h2 style="color: #00f2fe; margin: 0; font-size: 1.8rem;">IAEngine 3D Stage</h2>
+            <p style="margin: 0; color: #ccc; font-size: 0.95rem; max-width: 450px;">
+                Palco tridimensional em tempo real com <b>AI Core</b>, <b>Girlfriend</b> e <b>Boyfriend</b> em 3D + Trilha Cyberpunk!
+            </p>
+            <button class="btn-start" onclick="startGame()">▶ INICIAR BATALHA 3D</button>
         </div>
 
+        <!-- HUD -->
         <div id="hud" class="hidden">
             <span>Pontos: <strong id="score" style="color:#00f2fe;">0</strong></span>
             <span>Combo: <strong id="combo" style="color:#ff007f;">0</strong></span>
@@ -118,12 +139,14 @@ jogar.html
         </div>
         <div id="rating-text"></div>
 
-        <div id="stage">
-            <div class="char-card" id="dad"><div class="char-emoji">🤖</div><div class="char-name">AI Core</div><div class="char-role">Oponente</div></div>
-            <div class="char-card" id="gf"><div class="char-emoji">🎵</div><div class="char-name">Girlfriend</div><div class="char-role">Caixas de Som</div></div>
-            <div class="char-card" id="bf"><div class="char-emoji">🧢</div><div class="char-name">Boyfriend</div><div class="char-role">Você</div></div>
+        <!-- Nomes dos Personagens 3D -->
+        <div class="char-labels">
+            <div class="label-tag" style="border-color: #ff0055; color: #ff77aa;">🤖 AI Core (Dad)</div>
+            <div class="label-tag" style="border-color: #ffaa00; color: #ffcc55;">📻 Girlfriend</div>
+            <div class="label-tag" style="border-color: #00f2fe; color: #77ffff;">🧢 Boyfriend</div>
         </div>
 
+        <!-- PISTA DAS SETAS -->
         <div id="lanes-container">
             <div class="lane" id="lane-0"><div class="receptor" id="rec-0" onpointerdown="hitLane(0)">←</div></div>
             <div class="lane" id="lane-1"><div class="receptor" id="rec-1" onpointerdown="hitLane(1)">↓</div></div>
@@ -133,13 +156,133 @@ jogar.html
     </div>
 
     <script>
+        // ================= CONFIGURAÇÃO 3D (THREE.JS) =================
+        const container3D = document.getElementById('canvas-3d');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0d0c1d, 0.045);
+
+        const camera = new THREE.PerspectiveCamera(50, container3D.clientWidth / container3D.clientHeight, 0.1, 1000);
+        camera.position.set(0, 3.2, 9.5);
+        camera.lookAt(0, 1.2, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container3D.clientWidth, container3D.clientHeight);
+        container3D.appendChild(renderer.domElement);
+
+        // Iluminação Neon 3D
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+
+        const pinkLight = new THREE.PointLight(0xff007f, 2, 20);
+        pinkLight.position.set(-5, 5, 4);
+        scene.add(pinkLight);
+
+        const cyanLight = new THREE.PointLight(0x00f2fe, 2, 20);
+        cyanLight.position.set(5, 5, 4);
+        scene.add(cyanLight);
+
+        // Palco 3D (Chão com grade futurista)
+        const stageGeo = new THREE.BoxGeometry(14, 0.5, 7);
+        const stageMat = new THREE.MeshStandardMaterial({ color: 0x16132b, roughness: 0.4, metalness: 0.6 });
+        const stageMesh = new THREE.Mesh(stageGeo, stageMat);
+        stageMesh.position.y = -0.25;
+        scene.add(stageMesh);
+
+        const gridHelper = new THREE.GridHelper(14, 14, 0x00f2fe, 0x7928ca);
+        gridHelper.position.y = 0.01;
+        scene.add(gridHelper);
+
+        // Função para montar Personagens 3D Estilizados
+        function createCharacter3D(bodyColor, headColor, hatColor, xPos, scale = 1) {
+            const group = new THREE.Group();
+
+            // Corpo
+            const body = new THREE.Mesh(
+                new THREE.BoxGeometry(1.1 * scale, 1.3 * scale, 0.8 * scale),
+                new THREE.MeshStandardMaterial({ color: bodyColor })
+            );
+            body.position.y = 0.65 * scale;
+            group.add(body);
+
+            // Cabeça
+            const head = new THREE.Mesh(
+                new THREE.BoxGeometry(1.2 * scale, 1.1 * scale, 1.1 * scale),
+                new THREE.MeshStandardMaterial({ color: headColor })
+            );
+            head.position.y = 1.85 * scale;
+            group.add(head);
+
+            // Detalhe superior (Boné / Cabelo / Visor)
+            const hat = new THREE.Mesh(
+                new THREE.BoxGeometry(1.28 * scale, 0.35 * scale, 1.3 * scale),
+                new THREE.MeshStandardMaterial({ color: hatColor, emissive: hatColor, emissiveIntensity: 0.3 })
+            );
+            hat.position.set(0, 2.45 * scale, 0.1 * scale);
+            group.add(hat);
+
+            group.position.set(xPos, 0, 0);
+            scene.add(group);
+            return group;
+        }
+
+        // Caixas de Som 3D da Girlfriend no centro
+        const speakerGroup = new THREE.Group();
+        const box1 = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.4, 1.4), new THREE.MeshStandardMaterial({ color: 0x222233 }));
+        box1.position.y = 0.7;
+        speakerGroup.add(box1);
+        speakerGroup.position.set(0, 0, -1.5);
+        scene.add(speakerGroup);
+
+        // Criando os 3 personagens em 3D!
+        const dad3D = createCharacter3D(0x3a0ca3, 0xd8b4e2, 0xff0055, -3.6, 1.15); // AI Core / Dad
+        const gf3D  = createCharacter3D(0xd90429, 0xffccd5, 0x8d5524, 0, 0.85);    // Girlfriend
+        gf3D.position.set(0, 1.4, -1.5); // Sentada nas caixas de som
+        const bf3D  = createCharacter3D(0xffffff, 0xffdbac, 0x00f2fe, 3.6, 0.9);   // Boyfriend
+
+        // Animação de pulo 3D
+        let dadBounce = 0, gfBounce = 0, bfBounce = 0;
+
+        function animate3D() {
+            requestAnimationFrame(animate3D);
+
+            // Suaviza o retorno dos pulos 3D
+            dadBounce *= 0.85;
+            gfBounce *= 0.85;
+            bfBounce *= 0.85;
+
+            dad3D.position.y = dadBounce;
+            dad3D.rotation.z = Math.sin(dadBounce * 3) * 0.15;
+
+            gf3D.position.y = 1.4 + gfBounce;
+            speakerGroup.scale.set(1 + gfBounce * 0.15, 1 + gfBounce * 0.15, 1);
+
+            bf3D.position.y = bfBounce;
+            bf3D.rotation.z = -Math.sin(bfBounce * 3) * 0.15;
+
+            // Movimento leve de câmera dinâmica
+            const t = Date.now() * 0.001;
+            camera.position.x = Math.sin(t * 0.6) * 0.5;
+            camera.lookAt(0, 1.3, 0);
+
+            renderer.render(scene, camera);
+        }
+        animate3D();
+
+        window.addEventListener('resize', () => {
+            if (!container3D) return;
+            camera.aspect = container3D.clientWidth / container3D.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container3D.clientWidth, container3D.clientHeight);
+        });
+
+        // ================= LÓGICA DO JOGO & ÁUDIO =================
         const arrows = ['←', '↓', '↑', '→'];
         let notes = [], score = 0, combo = 0, misses = 0, gameRunning = false, spawnTimer = null, musicTimer = null;
-        let speed = 4.5;
+        let speed = 4.6;
 
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        
-        function playTone(freq, type, duration, vol=0.1) {
+
+        function playTone(freq, type, duration, vol = 0.1) {
             if (audioCtx.state === 'suspended') audioCtx.resume();
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
@@ -153,19 +296,16 @@ jogar.html
             osc.stop(audioCtx.currentTime + duration);
         }
 
-        // Trilha sonora procedural da IAEngine (Melodia Cyberpunk contínua)
         const bassNotes = [110, 110, 146.83, 130.81, 98.00, 110, 164.81, 146.83];
         const melodyNotes = [220, 261.63, 329.63, 392.00, 440, 523.25, 392.00, 329.63];
         let step = 0;
 
         function playBGM() {
             if (!gameRunning) return;
-            // Baixo eletrônico
             playTone(bassNotes[step % bassNotes.length], 'sawtooth', 0.2, 0.08);
-            // Melodia principal da IA
             if (step % 2 === 0) {
                 playTone(melodyNotes[(step / 2) % melodyNotes.length], 'sine', 0.25, 0.1);
-                animateChar('dad');
+                dadBounce = 0.45; // Dad pula em 3D no ritmo da batida!
             }
             step++;
         }
@@ -179,7 +319,7 @@ jogar.html
             gameRunning = true;
 
             spawnTimer = setInterval(spawnNote, 380);
-            musicTimer = setInterval(playBGM, 180); // Roda a batida da IAEngine em loop
+            musicTimer = setInterval(playBGM, 180);
             requestAnimationFrame(gameLoop);
         }
 
@@ -197,14 +337,12 @@ jogar.html
 
         function gameLoop() {
             if (!gameRunning) return;
-            const receptorY = 444;
-
             for (let i = notes.length - 1; i >= 0; i--) {
                 const n = notes[i];
                 n.y += speed;
                 n.el.style.top = n.y + 'px';
 
-                if (n.y > 510 && !n.hit) {
+                if (n.y > 530 && !n.hit) {
                     n.el.remove();
                     notes.splice(i, 1);
                     misses++;
@@ -227,12 +365,12 @@ jogar.html
             playTone(clickFreqs[laneIdx], 'triangle', 0.12, 0.15);
 
             let targetIndex = -1, bestDist = 999;
-            const receptorY = 444;
+            const receptorY = 464;
 
             notes.forEach((n, idx) => {
                 if (n.lane === laneIdx && !n.hit) {
                     const dist = Math.abs(n.y - receptorY);
-                    if (dist < 75 && dist < bestDist) {
+                    if (dist < 78 && dist < bestDist) {
                         bestDist = dist;
                         targetIndex = idx;
                     }
@@ -246,7 +384,7 @@ jogar.html
                 notes.splice(targetIndex, 1);
 
                 combo++;
-                if (bestDist < 25) {
+                if (bestDist < 28) {
                     score += 350;
                     showRating('SICK!!', '#00f2fe');
                 } else {
@@ -254,22 +392,16 @@ jogar.html
                     showRating('GOOD!', '#12fa05');
                 }
 
-                animateChar('bf');
-                if (combo % 3 === 0) animateChar('gf');
+                bfBounce = 0.55; // Boyfriend pula em 3D quando você acerta!
+                if (combo % 2 === 0) gfBounce = 0.35; // Girlfriend e caixas de som pulam juntas!
                 updateHUD();
             }
-        }
-
-        function animateChar(id) {
-            const el = document.getElementById(id);
-            el.classList.add('bounce');
-            setTimeout(() => el.classList.remove('bounce'), 100);
         }
 
         function showRating(text, color) {
             const r = document.getElementById('rating-text');
             r.innerText = text; r.style.color = color;
-            r.style.textShadow = `0 0 10px ${color}`;
+            r.style.textShadow = `0 0 12px ${color}`;
         }
 
         function updateHUD() {
