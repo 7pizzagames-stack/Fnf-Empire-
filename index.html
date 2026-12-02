@@ -1,47 +1,455 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fnf Empire - Meu Site</title>
-    <style>
-        body {
-            background-color: #111;
-            color: #fff;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 50px 20px;
-        }
-        h1 {
-            color: #ff0055;
-            font-size: 3rem;
-            text-shadow: 2px 2px #00ffff;
-        }
-        p {
-            font-size: 1.2rem;
-            color: #ccc;
-        }
-        .box {
-            background: #222;
-            border: 2px solid #ff0055;
-            padding: 20px;
-            border-radius: 10px;
-            max-width: 600px;
-            margin: 30px auto;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FNF Empire Wiki</title>
+  <style>
+    /* Visual estilo Wiki Gamer / FNF */
+    body {
+      background-color: #121218;
+      color: #e4e4eb;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    /* Cabeçalho da Wiki */
+    header {
+      background: linear-gradient(90deg, #ff007f, #7928ca);
+      padding: 20px;
+      text-align: center;
+      border-bottom: 4px solid #00f2fe;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2em;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 0px #000;
+    }
+
+    /* Menu de Navegação */
+    nav {
+      background-color: #1e1e2a;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 12px;
+      border-bottom: 1px solid #333346;
+      position: sticky;
+      top: 0;
+    }
+
+    nav a {
+      color: #00f2fe;
+      text-decoration: none;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 0.9em;
+    }
+
+    nav a:hover {
+      color: #ff007f;
+    }
+
+    /* Container Principal */
+    .container {
+      max-width: 1000px;
+      margin: 25px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    /* Área dos Artigos */
+    main {
+      flex: 2;
+      min-width: 300px;
+      background-color: #1a1a24;
+      padding: 25px;
+      border-radius: 8px;
+      border: 1px solid #2e2e3e;
+    }
+
+    h2 {
+      color: #00f2fe;
+      border-bottom: 2px solid #ff007f;
+      padding-bottom: 5px;
+      margin-top: 30px;
+    }
+
+    h2:first-child {
+      margin-top: 0;
+    }
+
+    /* Caixa Lateral estilo Fandom/Wikipedia (Infobox) */
+    aside.infobox {
+      flex: 1;
+      min-width: 250px;
+      background-color: #1e1e2a;
+      border: 2px solid #7928ca;
+      border-radius: 8px;
+      padding: 15px;
+      height: fit-content;
+    }
+
+    .infobox h3 {
+      background-color: #7928ca;
+      color: white;
+      text-align: center;
+      padding: 8px;
+      margin: -15px -15px 15px -15px;
+      border-radius: 5px 5px 0 0;
+    }
+
+    .infobox table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9em;
+    }
+
+    .infobox td {
+      padding: 8px 4px;
+      border-bottom: 1px solid #2e2e3e;
+    }
+
+    .infobox td:first-child {
+      font-weight: bold;
+      color: #ff66b2;
+    }
+
+    /* Cartões para Mods e Músicas */
+    .card {
+      background-color: #242434;
+      border-left: 4px solid #00f2fe;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      border-radius: 4px;
+    }
+
+    .btn-download {
+      display: inline-block;
+      background-color: #ff007f;
+      color: white;
+      padding: 6px 12px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 0.85em;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .btn-download:hover {
+      background-color: #d6006b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 0.85em;
+      margin-top: 40px;
+    }
+  </style>
 </head>
 <body>
-    <h1>🎤 Fnf Empire 🎵</h1>
-    <div class="box">
-        <h2>Bem-vindo ao meu projeto!</h2>
-        <p>O site está no ar com sucesso pelo GitHub Pages. Em breve, os mods e as músicas estarão disponíveis aqui!</p>
-    </div>
+
+  <header>
+    <h1>FNF Empire Wiki</h1>
+    <p>A enciclopédia oficial de Mods, Músicas e Segredos</p>
+  </header>
+
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#mods">Mods</a>
+    <a href="#musicas">Músicas</a>
+    <a href="#curiosidades">Curiosidades</a>
+  </nav>
+
+  <div class="container">
+    <main>
+      <section id="sobre">
+        <h2>Bem-vindo à Wiki</h2>
+        <p>Bem-vindo ao <strong>FNF Empire</strong>! Aqui você encontra informações completas sobre os nossos mods, listas de músicas, personagens e curiosidades dos bastidores.</p>
+      </section>
+
+      <section id="mods">
+        <h2>Mods em Destaque</h2>
+        <div class="card">
+          <strong>Nome do Seu Mod Aqui</strong>
+          <p>Descrição rápida sobre a história do mod, personagens e semanas disponíveis.</p>
+          <a href="#" class="btn-download">Baixar Mod</a>
+        </div>
+      </section>
+
+      <section id="musicas">
+        <h2>Trilha Sonora (Músicas)</h2>
+        <div class="card">
+          <strong>Semana 1 - Nome da Música</strong>
+          <p>BPM: 140 | Compositor: Seu Nome</p>
+        </div>
+      </section>
+
+      <section id="curiosidades">
+        <h2>Curiosidades</h2>
+        <ul>
+          <li>O mod começou como um projeto de fim de semana.</li>
+          <li>As músicas foram compostas para serem bem desafiadoras.</li>
+          <li>Escondemos vários segredos nos arquivos do jogo.</li>
+        </ul>
+      </section>
+    </main>
+
+    <aside class="infobox">
+      <h3>Ficha do Projeto</h3>
+      <table>
+        <tr>
+          <td>Criador</td>
+          <td>7pizzagames</td>
+        </tr>
+        <tr>
+          <td>Engine</td>
+          <td>Psych Engine</td>
+        </tr>
+        <tr>
+          <td>Status</td>
+          <td>Em Desenvolvimento</td>
+        </tr>
+        <tr>
+          <td>Gênero</td>
+          <td>Ritmo / Musical</td>
+        </tr>
+      </table>
+    </aside>
+  </div>
+
+  <footer>
+    FNF Empire Wiki • Hospedado no GitHub Pages
+  </footer>
+
 </body>
 </html>
-<h2>Curiosidades</h2>
-<ul>
-  <li>O mod começou como um projeto de fim de semana.</li>
-  <li>As músicas foram compostas para serem bem desafiadoras.</li>
-  <li>Escondemos vários segredos nos arquivos do jogo.</li>
-</ul>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FNF Empire Wiki</title>
+  <style>
+    /* Visual estilo Wiki Gamer / FNF */
+    body {
+      background-color: #121218;
+      color: #e4e4eb;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    /* Cabeçalho da Wiki */
+    header {
+      background: linear-gradient(90deg, #ff007f, #7928ca);
+      padding: 20px;
+      text-align: center;
+      border-bottom: 4px solid #00f2fe;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.2em;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 0px #000;
+    }
+
+    /* Menu de Navegação */
+    nav {
+      background-color: #1e1e2a;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 12px;
+      border-bottom: 1px solid #333346;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: #00f2fe;
+      text-decoration: none;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 0.9em;
+    }
+
+    nav a:hover {
+      color: #ff007f;
+    }
+
+    /* Container Principal */
+    .container {
+      max-width: 1000px;
+      margin: 25px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    /* Área dos Artigos */
+    main {
+      flex: 2;
+      min-width: 300px;
+      background-color: #1a1a24;
+      padding: 25px;
+      border-radius: 8px;
+      border: 1px solid #2e2e3e;
+    }
+
+    h2 {
+      color: #00f2fe;
+      border-bottom: 2px solid #ff007f;
+      padding-bottom: 5px;
+      margin-top: 30px;
+    }
+
+    h2:first-child {
+      margin-top: 0;
+    }
+
+    /* Caixa Lateral estilo Fandom/Wikipedia (Infobox) */
+    aside.infobox {
+      flex: 1;
+      min-width: 250px;
+      background-color: #1e1e2a;
+      border: 2px solid #7928ca;
+      border-radius: 8px;
+      padding: 15px;
+      height: fit-content;
+    }
+
+    .infobox h3 {
+      background-color: #7928ca;
+      color: white;
+      text-align: center;
+      padding: 8px;
+      margin: -15px -15px 15px -15px;
+      border-radius: 5px 5px 0 0;
+    }
+
+    .infobox table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9em;
+    }
+
+    .infobox td {
+      paper: 8px 4px;
+      padding: 8px 4px;
+      border-bottom: 1px solid #2e2e3e;
+    }
+
+    .infobox td:first-child {
+      font-weight: bold;
+      color: #ff66b2;
+    }
+
+    /* Cartões para Mods e Curiosidades */
+    .card {
+      background-color: #242434;
+      border-left: 4px solid #00f2fe;
+      padding: 12px 15px;
+      margin-bottom: 15px;
+      border-radius: 4px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px 0;
+      color: #ff66b2;
+      font-size: 1.1em;
+    }
+
+    .btn-download {
+      display: inline-block;
+      background-color: #ff007f;
+      color: white;
+      padding: 6px 12px;
+      text-decoration: none;
+      border-radius: 4px;
+      font-size: 0.85em;
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .btn-download:hover {
+      background-color: #d6006b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 0.85em;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>FNF Empire Wiki</h1>
+    <p>A enciclopédia definitiva de Mods, Músicas e Curiosidades</p>
+  </header>
+
+  <nav>
+    <a href="#sobre">Sobre</a>
+    <a href="#mods">Mods</a>
+    <a href="#curiosidades">Curiosidades</a>
+  </nav>
+
+  <div class="container">
+    <main>
+      <section id="sobre">
+        <h2>Bem-vindo à Wiki</h2>
+        <p>Bem-vindo ao <strong>FNF Empire</strong>! Aqui você explora todo o universo de Friday Night Funkin', descobre segredos dos personagens e acompanha os melhores mods.</p>
+      </section>
+
+      <section id="mods">
+        <h2>Mods em Destaque</h2>
+        <div class="card">
+          <h3>FNF Empire Mod</h3>
+          <p>O mod principal da casa, trazendo novos desafios e músicas insanas.</p>
+          <a href="#" class="btn-download">Baixar Mod</a>
+        </div>
+      </section>
+
+      <section id="curiosidades">
+        <h2>Curiosidades dos Personagens</h2>
+        
+        <div class="card">
+          <h3>🎵 Boyfriend (BF)</h3>
+          <p>O nome real dele no jogo é simplesmente "Boyfriend", mas carinhosamente os criadores o chamam de "Funky Little Boyfriend". Ele tem 19 anos, adora pizza e sua cor favorita é azul ciano. Mesmo não sabendo falar palavras reais, ele consegue se comunicar perfeitamente através de bips e boops musicais!</p>
+        </div>
+
+        <div class="card">
+          <h3>🎸 Daddy Dearest (O Pai)</h3>
+          <p>Um ex-astro do rock mundial e pai da Girlfriend. Ele desaprova totalmente o namoro da filha com o Boyfriend, o que o leva a desafiar o garoto para duelos musicais mortais (literalmente contratando assassinos e demônios quando falha).</p>
+        </div>
+
+        <div class="card">
+          <h3>🎖️ Tankman (Capitão)</h3>
+          <p>Vindo diretamente do clássico portal de animações Newgrounds, o Tankman (John Captain) aparece na Semana 7. Ele é conhecido por seu humor sarcástico, suas piadas de humor negro, sua voz inconfundível (dublada por JohnnyUtah) e por mandar seus soldados atirarem se o BF perder.</p>
+        </div>
+
+        <div class="card">
+          <h3>🔫 Pico</h3>
+          <p>Outro ícone da Newgrounds. Inicialmente contratado por Daddy Dearest para dar um susto (ou pior) no Boyfriend na Semana 3, Pico acaba mudando de ideia e decide proteger o BF no topo do prédio durante a Semana 7.</p>
+        </div>
+
+        <div class="
+            
