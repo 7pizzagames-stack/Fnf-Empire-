@@ -4,7 +4,7 @@ jogar.html
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>FNF Empire - IAEngine 3D (Com Vida e Game Over)</title>
+    <title>FNF Empire - IAEngine 3D</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
         * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
@@ -34,17 +34,18 @@ jogar.html
         }
         #canvas-3d { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
         
-        /* TELA DE MENU E GAME OVER */
+        /* TELAS DE MENU E GAME OVER */
         .overlay-screen {
-            position: absolute; inset: 0; background: rgba(10, 9, 24, 0.94);
+            position: absolute; inset: 0; background: rgba(10, 9, 24, 0.95);
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            gap: 14px; z-index: 25; padding: 20px; text-align: center;
+            gap: 14px; z-index: 40; padding: 20px; text-align: center;
         }
         .btn-action {
             padding: 14px 28px; font-size: 1.15rem;
             background: linear-gradient(90deg, #00f2fe, #7928ca);
             color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;
             box-shadow: 0 0 20px rgba(0, 242, 254, 0.6); transition: transform 0.15s;
+            z-index: 50; pointer-events: auto;
         }
         .btn-action:hover { transform: scale(1.06); }
 
@@ -136,7 +137,7 @@ jogar.html
         <div id="menu-screen" class="overlay-screen">
             <h2 style="color: #00f2fe; margin: 0; font-size: 1.6rem;">IAEngine 3D Stage</h2>
             <p style="margin: 0; color: #ccc; font-size: 0.92rem; max-width: 480px;">
-                Cuidado com os erros! Se a <b>barra de vida</b> esvaziar, é Game Over!
+                Clique abaixo para iniciar a trilha sonora e o jogo!
             </p>
             <button class="btn-action" onclick="startGame()">▶ INICIAR BATALHA</button>
         </div>
@@ -264,7 +265,6 @@ jogar.html
             speakerGroup.scale.set(1 + gfBounce * 0.15, 1 + gfBounce * 0.15, 1);
 
             if (isGameOver) {
-                // Animação de derrota do Boyfriend (tombando no chão)
                 bf3D.rotation.z = Math.PI / 2;
                 bf3D.position.y = 0.3;
             } else {
@@ -280,7 +280,7 @@ jogar.html
         }
         animate3D();
 
-        // ================= LÓGICA DO JOGO, VIDA E GAME OVER =================
+        // ================= LÓGICA DO JOGO & ÁUDIO =================
         const arrows = ['←', '↓', '↑', '→'];
         let notes = [], score = 0, combo = 0, misses = 0, health = 50, gameRunning = false;
         let spawnTimer = null, musicTimer = null;
@@ -320,7 +320,11 @@ jogar.html
         }
 
         function startGame() {
-            // Limpa notas antigas se houver
+            // Garante que o contexto de áudio seja ativado pelo toque do usuário
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
             notes.forEach(n => n.el.remove());
             notes = [];
 
@@ -333,7 +337,7 @@ jogar.html
 
             score = 0; combo = 0; misses = 0; health = 50; step = 0;
             isGameOver = false;
-            bf3D.rotation.z = 0; // Restaura rotação do BF
+            bf3D.rotation.z = 0;
             updateHUD();
             gameRunning = true;
 
@@ -381,7 +385,7 @@ jogar.html
                     notes.splice(i, 1);
                     misses++;
                     combo = 0;
-                    health -= 10; // Perde vida ao errar
+                    health -= 10;
                     if (health <= 0) {
                         health = 0;
                         updateHUD();
@@ -426,7 +430,7 @@ jogar.html
                 notes.splice(targetIndex, 1);
 
                 combo++;
-                health = Math.min(100, health + 4); // Recupera vida ao acertar
+                health = Math.min(100, health + 4);
 
                 if (bestDist <= 42) {
                     score += 350;
@@ -447,4 +451,5 @@ jogar.html
 
         function showRating(text, color) {
             const r = document.getElementById('rating-text');
-            r.innerText = text; r.style.color = col
+            r.innerText = text; r.style.color = color;
+          
