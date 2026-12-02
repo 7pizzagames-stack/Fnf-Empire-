@@ -1,264 +1,116 @@
 jogar.html
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>FNF Empire - Jogar IAEngine</title>
+    <title>FNF Empire - IAEngine OST</title>
     <style>
-        * {
-            box-sizing: border-box;
-            user-select: none;
-            -webkit-user-select: none;
-        }
+        * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
         body {
             background-color: #0b0b10;
             color: #e4e4eb;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            overflow: hidden;
+            margin: 0; padding: 0;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            min-height: 100vh; overflow: hidden;
         }
         header {
-            width: 100%;
-            max-width: 850px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            width: 100%; max-width: 850px;
+            display: flex; justify-content: space-between; align-items: center;
             padding: 10px 15px;
         }
-        header h1 {
-            color: #00f2fe;
-            font-size: 1.3rem;
-            margin: 0;
-        }
-        header a {
-            color: #fff;
-            background: #ff007f;
-            padding: 6px 14px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: bold;
-        }
+        header h1 { color: #00f2fe; font-size: 1.3rem; margin: 0; }
+        header a { color: #fff; background: #ff007f; padding: 6px 14px; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: bold; }
         #game-container {
-            position: relative;
-            width: 95vw;
-            max-width: 850px;
-            height: 520px;
-            background: radial-gradient(circle at center, #2b1d4c 0%, #0d0c1d 100%);
-            border: 3px solid #7928ca;
-            border-radius: 12px;
-            box-shadow: 0 0 30px rgba(121, 40, 202, 0.5);
+            position: relative; width: 95vw; max-width: 850px; height: 520px;
+            background: radial-gradient(circle at center, #1f1235 0%, #0d0c1d 100%);
+            border: 3px solid #00f2fe; border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.4);
             overflow: hidden;
         }
-
-        /* TELA DE MENU */
         #menu-screen {
-            position: absolute;
-            inset: 0;
-            background: rgba(13, 12, 29, 0.92);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 18px;
-            z-index: 20;
-            padding: 20px;
-            text-align: center;
-        }
-        .song-select, .btn-start {
-            padding: 12px 24px;
-            font-size: 1.1rem;
-            background: #1a1a24;
-            color: #fff;
-            border: 2px solid #00f2fe;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: bold;
+            position: absolute; inset: 0; background: rgba(13, 12, 29, 0.95);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 18px; z-index: 20; padding: 20px; text-align: center;
         }
         .btn-start {
-            background: linear-gradient(90deg, #ff007f, #7928ca);
-            border: none;
+            padding: 14px 28px; font-size: 1.2rem;
+            background: linear-gradient(90deg, #00f2fe, #7928ca);
+            color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;
+            box-shadow: 0 0 15px rgba(0,242,254,0.5);
         }
-        .btn-start:hover {
-            transform: scale(1.05);
-        }
-
-        /* HUD PONTUAÇÃO */
+        .btn-start:hover { transform: scale(1.05); }
         #hud {
-            position: absolute;
-            top: 10px;
-            left: 15px;
-            right: 15px;
-            display: flex;
-            justify-content: space-between;
-            z-index: 10;
-            font-weight: bold;
-            font-size: 1rem;
-            background: rgba(0, 0, 0, 0.6);
-            padding: 8px 15px;
-            border-radius: 8px;
-            border: 1px solid #2e2e3e;
+            position: absolute; top: 10px; left: 15px; right: 15px;
+            display: flex; justify-content: space-between; z-index: 10;
+            font-weight: bold; font-size: 1rem; background: rgba(0, 0, 0, 0.6);
+            padding: 8px 15px; border-radius: 8px; border: 1px solid #2e2e3e;
         }
         #rating-text {
-            position: absolute;
-            top: 55px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 1.5rem;
-            font-weight: 900;
-            color: #00f2fe;
-            text-shadow: 0 0 10px #00f2fe;
-            z-index: 15;
-            pointer-events: none;
+            position: absolute; top: 55px; left: 50%; transform: translateX(-50%);
+            font-size: 1.5rem; font-weight: 900; color: #00f2fe;
+            text-shadow: 0 0 10px #00f2fe; z-index: 15; pointer-events: none;
         }
-
-        /* CENÁRIO E PERSONAGENS */
         #stage {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            padding: 0 25px 110px 25px;
-            background-image: linear-gradient(to top, #171429 22%, transparent 22%);
+            position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: flex-end;
+            padding: 0 25px 110px 25px; background-image: linear-gradient(to top, #171429 22%, transparent 22%);
         }
         .char-card {
-            width: 110px;
-            height: 145px;
-            background: rgba(20, 18, 38, 0.9);
-            border: 3px solid #7928ca;
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            transition: transform 0.08s;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+            width: 110px; height: 145px; background: rgba(20, 18, 38, 0.9);
+            border: 3px solid #7928ca; border-radius: 12px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; transition: transform 0.08s; box-shadow: 0 8px 20px rgba(0,0,0,0.6);
         }
-        .char-emoji {
-            font-size: 2.5rem;
-            margin-bottom: 5px;
-        }
-        .char-name {
-            font-weight: bold;
-            font-size: 0.95rem;
-        }
-        .char-role {
-            font-size: 0.7rem;
-            color: #aaa;
-        }
+        .char-emoji { font-size: 2.5rem; margin-bottom: 5px; }
+        .char-name { font-weight: bold; font-size: 0.95rem; }
+        .char-role { font-size: 0.7rem; color: #aaa; }
         #dad { border-color: #ff0055; color: #ff77aa; }
         #gf { border-color: #ffaa00; color: #ffcc55; height: 115px; width: 100px; }
         #bf { border-color: #00f2fe; color: #77ffff; }
-        .bounce {
-            transform: scale(1.12) translateY(-8px);
-        }
+        .bounce { transform: scale(1.12) translateY(-8px); }
 
-        /* ÁREA DAS SETAS (PISTA) */
         #lanes-container {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 280px;
-            background: rgba(0, 0, 0, 0.35);
-            border-left: 2px solid rgba(255,255,255,0.1);
-            border-right: 2px solid rgba(255,255,255,0.1);
-            display: flex;
-            justify-content: space-around;
+            position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 280px; background: rgba(0, 0, 0, 0.35);
+            border-left: 2px solid rgba(255,255,255,0.1); border-right: 2px solid rgba(255,255,255,0.1);
+            display: flex; justify-content: space-around;
         }
-        .lane {
-            position: relative;
-            width: 60px;
-            height: 100%;
-        }
-        /* RECEPTORES (ONDE VOCÊ APERTA) */
+        .lane { position: relative; width: 60px; height: 100%; }
         .receptor {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 56px;
-            height: 56px;
-            border: 3px solid rgba(255, 255, 255, 0.5);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            font-weight: bold;
-            background: rgba(15, 15, 25, 0.85);
-            color: #fff;
-            cursor: pointer;
-            z-index: 8;
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+            width: 56px; height: 56px; border: 3px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; font-weight: bold; background: rgba(15, 15, 25, 0.85); color: #fff; cursor: pointer; z-index: 8;
         }
-        .receptor.active {
-            background: #00f2fe;
-            color: #000;
-            border-color: #fff;
-            transform: translateX(-50%) scale(1.1);
-            box-shadow: 0 0 15px #00f2fe;
-        }
-
-        /* NOTAS QUE DESCEM */
+        .receptor.active { background: #00f2fe; color: #000; border-color: #fff; transform: translateX(-50%) scale(1.1); box-shadow: 0 0 15px #00f2fe; }
         .note {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            font-weight: bold;
-            color: #fff;
-            z-index: 6;
-            box-shadow: 0 0 10px rgba(0,0,0,0.8);
+            position: absolute; left: 50%; transform: translateX(-50%);
+            width: 50px; height: 50px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; font-weight: bold; color: #fff; z-index: 6; box-shadow: 0 0 10px rgba(0,0,0,0.8);
         }
         .note-0 { background: #c24b99; border: 2px solid #ff99dd; }
         .note-1 { background: #00ffff; border: 2px solid #ccffff; color: #000; }
         .note-2 { background: #12fa05; border: 2px solid #ccffcc; color: #000; }
         .note-3 { background: #f9393f; border: 2px solid #ffcccc; }
-
         .hidden { display: none !important; }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>⚡ IAEngine - FNF Empire</h1>
+        <h1>⚡ IAEngine OST - FNF Empire</h1>
         <a href="index.html">⬅ Voltar para Wiki</a>
     </header>
 
     <div id="game-container">
-        <!-- TELA INICIAL DO JOGO -->
         <div id="menu-screen">
-            <h2 style="color: #00f2fe; margin: 0;">Escolha sua Batalha</h2>
-            <p style="margin: 0; color: #bbb; font-size: 0.9rem;">Use as <b>Setas do Teclado</b> ou <b>Toque nos Botões</b> quando as notas chegarem!</p>
-            <select id="song-select" class="song-select">
-                <option value="450">Bopeebo (Normal)</option>
-                <option value="320">Blammed (Rápido)</option>
-                <option value="230">Foolhardy - Zardy (Insano)</option>
-            </select>
-            <button class="btn-start" onclick="startGame()">▶ INICIAR PARTIDA</button>
+            <h2 style="color: #00f2fe; margin: 0;">IAEngine Theme (Special Edition)</h2>
+            <p style="margin: 0; color: #bbb; font-size: 0.9rem;">Trilha sonora cyberpunk sintetizada em homenagem à IAEngine!</p>
+            <button class="btn-start" onclick="startGame()">▶ CURTIR A MÚSICA E JOGAR</button>
         </div>
 
-        <!-- HUD -->
         <div id="hud" class="hidden">
             <span>Pontos: <strong id="score" style="color:#00f2fe;">0</strong></span>
             <span>Combo: <strong id="combo" style="color:#ff007f;">0</strong></span>
@@ -266,82 +118,68 @@ jogar.html
         </div>
         <div id="rating-text"></div>
 
-        <!-- CENÁRIO E PERSONAGENS -->
         <div id="stage">
-            <div class="char-card" id="dad">
-                <div class="char-emoji">😈</div>
-                <div class="char-name">Dad</div>
-                <div class="char-role">Oponente</div>
-            </div>
-            <div class="char-card" id="gf">
-                <div class="char-emoji">📻</div>
-                <div class="char-name">Girlfriend</div>
-                <div class="char-role">Caixas de Som</div>
-            </div>
-            <div class="char-card" id="bf">
-                <div class="char-emoji">🧢</div>
-                <div class="char-name">Boyfriend</div>
-                <div class="char-role">Você</div>
-            </div>
+            <div class="char-card" id="dad"><div class="char-emoji">🤖</div><div class="char-name">AI Core</div><div class="char-role">Oponente</div></div>
+            <div class="char-card" id="gf"><div class="char-emoji">🎵</div><div class="char-name">Girlfriend</div><div class="char-role">Caixas de Som</div></div>
+            <div class="char-card" id="bf"><div class="char-emoji">🧢</div><div class="char-name">Boyfriend</div><div class="char-role">Você</div></div>
         </div>
 
-        <!-- PISTA DAS NOTAS -->
         <div id="lanes-container">
-            <div class="lane" id="lane-0">
-                <div class="receptor" id="rec-0" onpointerdown="hitLane(0)">←</div>
-            </div>
-            <div class="lane" id="lane-1">
-                <div class="receptor" id="rec-1" onpointerdown="hitLane(1)">↓</div>
-            </div>
-            <div class="lane" id="lane-2">
-                <div class="receptor" id="rec-2" onpointerdown="hitLane(2)">↑</div>
-            </div>
-            <div class="lane" id="lane-3">
-                <div class="receptor" id="rec-3" onpointerdown="hitLane(3)">→</div>
-            </div>
+            <div class="lane" id="lane-0"><div class="receptor" id="rec-0" onpointerdown="hitLane(0)">←</div></div>
+            <div class="lane" id="lane-1"><div class="receptor" id="rec-1" onpointerdown="hitLane(1)">↓</div></div>
+            <div class="lane" id="lane-2"><div class="receptor" id="rec-2" onpointerdown="hitLane(2)">↑</div></div>
+            <div class="lane" id="lane-3"><div class="receptor" id="rec-3" onpointerdown="hitLane(3)">→</div></div>
         </div>
     </div>
 
     <script>
         const arrows = ['←', '↓', '↑', '→'];
-        let notes = [];
-        let score = 0;
-        let combo = 0;
-        let misses = 0;
-        let gameRunning = false;
-        let spawnTimer = null;
-        let speed = 4;
+        let notes = [], score = 0, combo = 0, misses = 0, gameRunning = false, spawnTimer = null, musicTimer = null;
+        let speed = 4.5;
 
-        // Som sintetizado simples para dar feedback rítmico sem precisar de arquivos externos
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        function playBeep(freq) {
+        
+        function playTone(freq, type, duration, vol=0.1) {
             if (audioCtx.state === 'suspended') audioCtx.resume();
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
-            osc.type = 'triangle';
+            osc.type = type;
             osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-            gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.15);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
             osc.connect(gain);
             gain.connect(audioCtx.destination);
             osc.start();
-            osc.stop(audioCtx.currentTime + 0.15);
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        // Trilha sonora procedural da IAEngine (Melodia Cyberpunk contínua)
+        const bassNotes = [110, 110, 146.83, 130.81, 98.00, 110, 164.81, 146.83];
+        const melodyNotes = [220, 261.63, 329.63, 392.00, 440, 523.25, 392.00, 329.63];
+        let step = 0;
+
+        function playBGM() {
+            if (!gameRunning) return;
+            // Baixo eletrônico
+            playTone(bassNotes[step % bassNotes.length], 'sawtooth', 0.2, 0.08);
+            // Melodia principal da IA
+            if (step % 2 === 0) {
+                playTone(melodyNotes[(step / 2) % melodyNotes.length], 'sine', 0.25, 0.1);
+                animateChar('dad');
+            }
+            step++;
         }
 
         function startGame() {
-            const intervalMs = parseInt(document.getElementById('song-select').value);
-            speed = intervalMs === 450 ? 4.2 : (intervalMs === 320 ? 5.5 : 7);
-
             document.getElementById('menu-screen').classList.add('hidden');
             document.getElementById('hud').classList.remove('hidden');
 
-            score = 0;
-            combo = 0;
-            misses = 0;
+            score = 0; combo = 0; misses = 0; step = 0;
             updateHUD();
             gameRunning = true;
 
-            spawnTimer = setInterval(spawnNote, intervalMs);
+            spawnTimer = setInterval(spawnNote, 380);
+            musicTimer = setInterval(playBGM, 180); // Roda a batida da IAEngine em loop
             requestAnimationFrame(gameLoop);
         }
 
@@ -355,21 +193,17 @@ jogar.html
 
             document.getElementById(`lane-${laneIdx}`).appendChild(noteEl);
             notes.push({ el: noteEl, lane: laneIdx, y: -50, hit: false });
-
-            // Dad anima quando envia uma nota
-            animateChar('dad');
         }
 
         function gameLoop() {
             if (!gameRunning) return;
-            const hitTargetY = 444; // Posição aproximada dos receptores no fundo
+            const receptorY = 444;
 
             for (let i = notes.length - 1; i >= 0; i--) {
                 const n = notes[i];
                 n.y += speed;
                 n.el.style.top = n.y + 'px';
 
-                // Passou do limite sem acertar
                 if (n.y > 510 && !n.hit) {
                     n.el.remove();
                     notes.splice(i, 1);
@@ -385,16 +219,14 @@ jogar.html
         function hitLane(laneIdx) {
             const rec = document.getElementById(`rec-${laneIdx}`);
             rec.classList.add('active');
-            setTimeout(() => rec.classList.remove('active'), 110);
+            setTimeout(() => rec.classList.remove('active'), 100);
 
             if (!gameRunning) return;
 
-            const freqs = [261.6, 329.6, 392.0, 523.2];
-            playBeep(freqs[laneIdx]);
+            const clickFreqs = [261.6, 329.6, 392.0, 523.2];
+            playTone(clickFreqs[laneIdx], 'triangle', 0.12, 0.15);
 
-            // Procura a nota mais próxima do receptor nessa coluna
-            let targetIndex = -1;
-            let bestDist = 999;
+            let targetIndex = -1, bestDist = 999;
             const receptorY = 444;
 
             notes.forEach((n, idx) => {
@@ -414,7 +246,7 @@ jogar.html
                 notes.splice(targetIndex, 1);
 
                 combo++;
-                if (bestDist < 28) {
+                if (bestDist < 25) {
                     score += 350;
                     showRating('SICK!!', '#00f2fe');
                 } else {
@@ -423,7 +255,7 @@ jogar.html
                 }
 
                 animateChar('bf');
-                if (combo % 2 === 0) animateChar('gf');
+                if (combo % 3 === 0) animateChar('gf');
                 updateHUD();
             }
         }
@@ -431,13 +263,12 @@ jogar.html
         function animateChar(id) {
             const el = document.getElementById(id);
             el.classList.add('bounce');
-            setTimeout(() => el.classList.remove('bounce'), 120);
+            setTimeout(() => el.classList.remove('bounce'), 100);
         }
 
         function showRating(text, color) {
             const r = document.getElementById('rating-text');
-            r.innerText = text;
-            r.style.color = color;
+            r.innerText = text; r.style.color = color;
             r.style.textShadow = `0 0 10px ${color}`;
         }
 
@@ -447,18 +278,10 @@ jogar.html
             document.getElementById('misses').innerText = misses;
         }
 
-        // Controles de Teclado (Setas ou WASD)
         window.addEventListener('keydown', (e) => {
             if (e.repeat) return;
-            const keyMap = {
-                'ArrowLeft': 0, 'a': 0, 'A': 0,
-                'ArrowDown': 1, 's': 1, 'S': 1,
-                'ArrowUp': 2, 'w': 2, 'W': 2,
-                'ArrowRight': 3, 'd': 3, 'D': 3
-            };
-            if (keyMap[e.key] !== undefined) {
-                hitLane(keyMap[e.key]);
-            }
+            const keyMap = { 'ArrowLeft': 0, 'a': 0, 'A': 0, 'ArrowDown': 1, 's': 1, 'S': 1, 'ArrowUp': 2, 'w': 2, 'W': 2, 'ArrowRight': 3, 'd': 3, 'D': 3 };
+            if (keyMap[e.key] !== undefined) hitLane(keyMap[e.key]);
         });
     </script>
 </body>
